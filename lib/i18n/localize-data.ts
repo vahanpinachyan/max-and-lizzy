@@ -259,7 +259,7 @@ interface FulfillmentTranslation {
 const fulfillmentTranslations: Record<"hy" | "ru", Record<string, FulfillmentTranslation>> = {
   hy: {
     pickup: {
-      label: "Ինքնահանում՝ Մաշտոցի պող. 50",
+      label: "Ստացում՝ Մաշտոցի պող. 50",
       eta: "Անվճար, պատրաստ նույն օրը",
     },
     delivery_yerevan: {

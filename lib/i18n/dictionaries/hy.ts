@@ -240,6 +240,11 @@ export const hy: Dictionary = {
     promoInvalid: "Այս կոդն անվավեր է կամ ժամկետանց։",
     promoAppliedMessage: "Կիրառված է՝ {description}։",
   },
+  assurances: {
+    pickup: "Անվճար ստացում Մաշտոցի պող. 50-ից, պատրաստ նույն օրը",
+    delivery: "Առաքում Երևանում 24 ժամվա ընթացքում",
+    returns: "14-օրյա վերադարձ չբացված խաղալիքների համար",
+  },
   wishlist: {
     title: "Ձեր ցանկությունների ցանկը",
     subtitle: "Ձեր պահպանած խաղալիքները։",

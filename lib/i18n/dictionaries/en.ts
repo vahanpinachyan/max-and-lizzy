@@ -238,6 +238,15 @@ export const en = {
     promoInvalid: "That code isn't valid or has expired.",
     promoAppliedMessage: "Applied: {description}.",
   },
+  // Shown under the price on a product page and above the checkout button in
+  // the basket panel. Deliberately no delivery fee here: this is the moment
+  // to give reasons to carry on, not a second number to weigh up. The fee is
+  // shown at checkout, where the delivery choice is actually made.
+  assurances: {
+    pickup: "Free pickup on Mashtots Avenue, ready the same day",
+    delivery: "Delivery across Yerevan within 24 hours",
+    returns: "14-day returns on unopened toys",
+  },
   wishlist: {
     title: "Your Wishlist",
     subtitle: "Toys you've saved for later.",
