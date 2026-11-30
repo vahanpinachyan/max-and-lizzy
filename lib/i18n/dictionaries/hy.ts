@@ -427,6 +427,12 @@ export const hy: Dictionary = {
     collectionIntro:
       "Մեր ընտրած նվերները փոքրիկ ձեռքերի համար՝ այն խաղալիքները, որոնք մենք կդնեինք մեր իսկ տոնածառի տակ։",
     collectionEyebrow: "Ընտրել են Max-ը և Lizzy-ն",
+    priceFilterLabel: "Ըստ գնի",
+    priceBandAll: "Բոլորը",
+    priceBandUnder: "Մինչև {max}",
+    priceBandOver: "{min}-ից սկսած",
+    priceBandCount: "Խաղալիքներ՝ {count}",
+    priceBandEmpty: "Այս գնով հավաքածուում այս պահին ոչինչ չկա։",
     metaTitle: "Սուրբ Ծննդյան հավաքածու",
     metaDescription:
       "Փայտյա և բնապահպանական մաքուր խաղալիքներ՝ ընտրված որպես սուրբծննդյան նվերներ նորածինների և փոքր երեխաների համար, Երևանի Մաշտոցի պողոտայի Max & Lizzy խանութից։",

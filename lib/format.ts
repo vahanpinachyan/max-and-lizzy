@@ -13,12 +13,26 @@ const currencyDisplay: Record<Locale, { symbol: string; prefix: boolean }> = {
   ru: { symbol: "AMD", prefix: false },
 };
 
-export function formatAmd(amount: number, locale: Locale = "en"): string {
-  const grouped = Math.round(amount)
+function group(amount: number): string {
+  return Math.round(amount)
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+export function formatAmd(amount: number, locale: Locale = "en"): string {
+  const grouped = group(amount);
   const { symbol, prefix } = currencyDisplay[locale];
   return prefix ? `${symbol} ${grouped}` : `${grouped} ${symbol}`;
+}
+
+// A price band reads as one amount, not two: "AMD 10,000 - 25,000", not
+// "AMD 10,000 - AMD 25,000". The currency sits wherever formatAmd puts it
+// for the locale, so the pair never disagrees with a price elsewhere on the
+// page. En dash between the numbers, as everywhere else on the site.
+export function formatAmdRange(min: number, max: number, locale: Locale = "en"): string {
+  const { symbol, prefix } = currencyDisplay[locale];
+  const numbers = `${group(min)}\u2013${group(max)}`;
+  return prefix ? `${symbol} ${numbers}` : `${numbers} ${symbol}`;
 }
 
 // Month names are hardcoded for the same reason as formatAmd above — this
