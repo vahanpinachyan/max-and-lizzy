@@ -240,6 +240,11 @@ export const ru: Dictionary = {
     promoInvalid: "Этот код недействителен или истёк.",
     promoAppliedMessage: "Применено: {description}.",
   },
+  assurances: {
+    pickup: "Бесплатный самовывоз с просп. Маштоца, 50, готово в тот же день",
+    delivery: "Доставка по Еревану в течение 24 часов",
+    returns: "Возврат в течение 14 дней для нераспечатанных игрушек",
+  },
   wishlist: {
     title: "Ваш список желаний",
     subtitle: "Игрушки, которые вы сохранили.",
@@ -422,6 +427,12 @@ export const ru: Dictionary = {
     collectionIntro:
       "Наш выбор подарков для маленьких рук: игрушки, которые мы положили бы под собственную ёлку.",
     collectionEyebrow: "Выбор Max & Lizzy",
+    priceFilterLabel: "Подарки по цене",
+    priceBandAll: "Все",
+    priceBandUnder: "До {max}",
+    priceBandOver: "От {min}",
+    priceBandCount: "Игрушек: {count}",
+    priceBandEmpty: "В этой ценовой категории сейчас ничего нет.",
     metaTitle: "Рождественская коллекция",
     metaDescription:
       "Деревянные и экологичные игрушки, выбранные как рождественские подарки для малышей и дошкольников, из магазина Max & Lizzy на проспекте Маштоца в Ереване.",

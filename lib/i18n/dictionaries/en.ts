@@ -238,6 +238,15 @@ export const en = {
     promoInvalid: "That code isn't valid or has expired.",
     promoAppliedMessage: "Applied: {description}.",
   },
+  // Shown under the price on a product page and above the checkout button in
+  // the basket panel. Deliberately no delivery fee here: this is the moment
+  // to give reasons to carry on, not a second number to weigh up. The fee is
+  // shown at checkout, where the delivery choice is actually made.
+  assurances: {
+    pickup: "Free pickup on Mashtots Avenue, ready the same day",
+    delivery: "Delivery across Yerevan within 24 hours",
+    returns: "14-day returns on unopened toys",
+  },
   wishlist: {
     title: "Your Wishlist",
     subtitle: "Toys you've saved for later.",
@@ -429,6 +438,17 @@ export const en = {
     collectionIntro:
       "Our pick of presents for little hands: the toys we would put under our own tree.",
     collectionEyebrow: "Chosen by Max & Lizzy",
+    /* The price filter on the collection page. Twenty of the thirty toys are
+       under 15,000, which the old ordering hid behind the two dearest pieces;
+       these bands say it out loud. Only the words live here — the numbers
+       come from CHRISTMAS_PRICE_BANDS at render time, so changing a band can
+       never leave a label describing the old one. */
+    priceFilterLabel: "Shop by price",
+    priceBandAll: "Everything",
+    priceBandUnder: "Under {max}",
+    priceBandOver: "{min} and over",
+    priceBandCount: "Toys: {count}",
+    priceBandEmpty: "Nothing in the collection is at that price just now.",
     metaTitle: "Christmas Collection",
     metaDescription:
       "Wooden and eco-friendly toys chosen as Christmas presents for babies and young children, from the Max & Lizzy shop on Mashtots Avenue in Yerevan.",

@@ -240,6 +240,11 @@ export const hy: Dictionary = {
     promoInvalid: "Այս կոդն անվավեր է կամ ժամկետանց։",
     promoAppliedMessage: "Կիրառված է՝ {description}։",
   },
+  assurances: {
+    pickup: "Անվճար ստացում Մաշտոցի պող. 50-ից, պատրաստ նույն օրը",
+    delivery: "Առաքում Երևանում 24 ժամվա ընթացքում",
+    returns: "14-օրյա վերադարձ չբացված խաղալիքների համար",
+  },
   wishlist: {
     title: "Ձեր ցանկությունների ցանկը",
     subtitle: "Ձեր պահպանած խաղալիքները։",
@@ -422,6 +427,12 @@ export const hy: Dictionary = {
     collectionIntro:
       "Մեր ընտրած նվերները փոքրիկ ձեռքերի համար՝ այն խաղալիքները, որոնք մենք կդնեինք մեր իսկ տոնածառի տակ։",
     collectionEyebrow: "Ընտրել են Max-ը և Lizzy-ն",
+    priceFilterLabel: "Ըստ գնի",
+    priceBandAll: "Բոլորը",
+    priceBandUnder: "Մինչև {max}",
+    priceBandOver: "{min}-ից սկսած",
+    priceBandCount: "Խաղալիքներ՝ {count}",
+    priceBandEmpty: "Այս գնով հավաքածուում այս պահին ոչինչ չկա։",
     metaTitle: "Սուրբ Ծննդյան հավաքածու",
     metaDescription:
       "Փայտյա և բնապահպանական մաքուր խաղալիքներ՝ ընտրված որպես սուրբծննդյան նվերներ նորածինների և փոքր երեխաների համար, Երևանի Մաշտոցի պողոտայի Max & Lizzy խանութից։",

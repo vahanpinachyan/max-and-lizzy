@@ -8,6 +8,7 @@ import { useCart } from "@/lib/cart-context";
 import { formatAmd } from "@/lib/format";
 import { LinkButton } from "@/components/ui/Button";
 import { Mascot } from "@/components/ui/Mascot";
+import { Assurances } from "@/components/ui/Assurances";
 import { useTranslations, useI18n } from "@/lib/i18n/context";
 import type { Season } from "@/lib/season";
 import { interpolate } from "@/lib/i18n/interpolate";
@@ -73,7 +74,9 @@ export function CartDrawer({ season }: { season: Season }) {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-6 py-4">
+            {/* overscroll-contain: scrolling past the end of the basket list
+                must not start scrolling the page behind the panel. */}
+            <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-4">
               {items.length === 0 ? (
                 <div className="mt-6 flex flex-col items-center text-center">
                   <Mascot className="h-28 w-28" />
@@ -167,6 +170,13 @@ export function CartDrawer({ season }: { season: Season }) {
                     <span>{formatAmd(subtotalAmd, locale)}</span>
                   </div>
                 )}
+                {/* The reason to carry on, right above the button that does
+                    it — this panel is where most baskets were being
+                    abandoned, with nothing in it but a price. */}
+                <Assurances
+                  copy={t.assurances}
+                  className="mb-4 border-t border-tan/40 pt-4"
+                />
                 <LinkButton href="/cart" variant="primary" className="w-full" size="lg" onClick={closeDrawer}>
                   {t.cart.viewCart}
                 </LinkButton>

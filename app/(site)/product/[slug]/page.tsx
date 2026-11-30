@@ -9,6 +9,7 @@ import { formatAmd, ageRangeLabel } from "@/lib/format";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
+import { Assurances } from "@/components/ui/Assurances";
 import { StarRating } from "@/components/ui/StarRating";
 import { ImageGallery } from "@/components/product/ImageGallery";
 import { AddToCart } from "@/components/product/AddToCart";
@@ -143,6 +144,12 @@ export default async function ProductPage({
             <AddToCart product={product} id={addToCartId} />
             <WishlistButton slug={product.slug} productName={product.name} />
           </div>
+
+          {/* Directly under the button, where "and then what?" gets asked. */}
+          <Assurances
+            copy={t.assurances}
+            className="mt-6 rounded-2xl border border-tan/50 bg-white/70 p-4"
+          />
 
           <p className="mt-4 text-sm text-espresso/70">{t.product.sku}: {product.sku}</p>
 
