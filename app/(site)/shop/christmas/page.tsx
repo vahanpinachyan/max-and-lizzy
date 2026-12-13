@@ -52,6 +52,10 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t.christmas.metaTitle,
     description: t.christmas.metaDescription,
     pathname: "/shop/christmas",
+    // The shop shares this link on WhatsApp, so it gets its own card rather
+    // than the logo: presents under a tree, which is what the link is about.
+    image: "/images/share/christmas-v1.jpg",
+    imageIsShareCard: true,
     keywords: [
       "Christmas toys Yerevan",
       "Christmas gifts for kids Armenia",
