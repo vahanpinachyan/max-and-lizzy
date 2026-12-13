@@ -25,6 +25,12 @@ from PIL import Image
 CARD = (1200, 630)
 RATIO = CARD[0] / CARD[1]
 
+# The site's own cream, lightened a shade in the middle and deepened at the
+# corners, so the card reads as paper rather than a flat fill. Both are inside
+# the palette in app/globals.css: cream #f7f2e6 and beige #eee0c7.
+CARD_CENTRE = (253, 248, 236)
+CARD_EDGE = (240, 230, 210)
+
 
 def card(src_path, out_path, anchor_x=0.5, anchor_y=0.5, quality=86):
     """Crop the widest 1.91:1 window that fits, then resize to the card size.
@@ -51,6 +57,40 @@ def card(src_path, out_path, anchor_x=0.5, anchor_y=0.5, quality=86):
     return out_path
 
 
+def logo_card(src_path, out_path, height_fraction=0.66, quality=92):
+    """Set the logo on the shop's own cream, centred, at card size.
+
+    Centred rather than ranged left on purpose. A card is laid out at 1.91:1,
+    but several apps crop it square for a reply, a list row or a small
+    preview, and whatever sits near the vertical edges is the first thing
+    they take. A centred mark survives that crop; a corner logo does not.
+
+    height_fraction is of the card height, and 0.66 is not a round number
+    chosen for looks: it is the largest the logo can be and still fit inside
+    the 630x630 square those apps cut out of the middle. At 0.76, which looks
+    better on the wide card, the square crop eats the M of Max and the y of
+    Lizzy.
+    """
+    mark = Image.open(src_path).convert("RGBA")
+
+    # A soft radial, stretched to the card, mixing the two creams. PIL's
+    # radial gradient is black in the middle and white at the rim, so the
+    # mask picks the edge colour exactly where the card should darken.
+    mask = Image.radial_gradient("L").resize(CARD, Image.LANCZOS)
+    bg = Image.composite(Image.new("RGB", CARD, CARD_EDGE), Image.new("RGB", CARD, CARD_CENTRE), mask)
+
+    h = round(CARD[1] * height_fraction)
+    w = round(mark.width * h / mark.height)
+    mark = mark.resize((w, h), Image.LANCZOS)
+
+    # The logo is top-heavy: the toys occupy the upper half and "TOYS" trails
+    # off the bottom. Sitting it on the true centre leaves it looking as
+    # though it has slipped down the card, so it rides a touch high.
+    bg.paste(mark, ((CARD[0] - w) // 2, round((CARD[1] - h) * 0.45)), mark)
+    bg.save(out_path, "JPEG", quality=quality, optimize=True, progressive=True)
+    return out_path
+
+
 if __name__ == "__main__":
     # The season's card. anchor_x=1 keeps the right-hand side: the presents,
     # the rocking horse and the tree. The left third of that photograph is
@@ -62,13 +102,15 @@ if __name__ == "__main__":
         anchor_x=1.0,
     )
 
-    # The card for everything else. The shop's own interior, with the sign on
-    # the wall, so a link to any page arrives looking like the shop. Anchored
-    # a little above centre to keep the whole sign and lose some counter.
-    card(
-        "public/images/store/shop-interior.jpg",
+    # The card for everything else: the logo itself, so a link to any page
+    # arrives as the shop's own mark rather than a photograph a reader has to
+    # decode at thumbnail size. A photograph of the shop wall was tried first
+    # and the sign on it was legible, but only on a wide card — cropped square
+    # by a chat app, or shrunk to a list row, it became a dark blur with
+    # balloons in it.
+    logo_card(
+        "public/images/logo.png",
         "public/images/share/default-v1.jpg",
-        anchor_y=0.35,
     )
 
     print("wrote public/images/share/christmas-v1.jpg and default-v1.jpg")

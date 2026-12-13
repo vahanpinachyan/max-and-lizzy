@@ -13,9 +13,14 @@ export function absoluteUrl(pathname: string): string {
  * past. Pages that have something better to show — a product, a category, the
  * Christmas collection — pass their own and this is only the backstop.
  *
+ * It is the logo on the shop's cream, not a photograph. A card is read in
+ * about the time it takes to scroll past it, at roughly the size of a stamp,
+ * and at that size a mark is recognised where a photograph has to be
+ * deciphered.
+ *
  * 1200x630 is the size every platform documents, and the file is kept under
  * 200KB because WhatsApp gives up on large ones and shows nothing instead.
- * scripts/build-share-cards.py is the crop.
+ * scripts/build-share-cards.py builds it.
  */
 const DEFAULT_SHARE_IMAGE = "/images/share/default-v1.jpg";
 
