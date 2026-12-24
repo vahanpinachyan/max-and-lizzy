@@ -32,6 +32,11 @@ export default async function OurShopPage() {
 
   return (
     <Container className="py-12">
+      {/* Turns off the Christmas ornament pattern and the falling snow for
+          this page only. See "Seasonal opt-out" in app/globals.css for why a
+          gallery is the one place they get in the way. */}
+      <div data-seasonal-overlays="off" hidden />
+
       <JsonLd
         data={shopGalleryJsonLd(
           SHOP_PHOTOS.map((p) => ({
