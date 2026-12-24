@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
+import { BUSINESS_IMAGES } from "@/data/shop-photos";
 import type { Product, BlogPost } from "@/types";
 
 export function absoluteUrl(pathname: string): string {
@@ -92,12 +93,25 @@ export function organizationJsonLd() {
   };
 }
 
+/**
+ * The stable identifier for the shop as a thing, rather than for any one page
+ * about it. Without it the Organization block in the site layout and this
+ * ToyStore block are two unconnected nodes that happen to share a name, and
+ * /our-shop's gallery has nothing to attach its photographs to.
+ */
+export const STORE_ID = `${site.url}/#store`;
+
 export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ToyStore",
+    "@id": STORE_ID,
     name: site.name,
-    image: absoluteUrl("/images/store/storefront-exterior.jpg"),
+    // Three shapes of the same view, not one. A square listing crop and a
+    // 16:9 card crop take different parts of a frame, and offering only the
+    // wide one means the square gets its sides cut off by whoever is
+    // displaying it. All three are cut so the shop's name stays inside.
+    image: BUSINESS_IMAGES.map((img) => absoluteUrl(img.src)),
     url: site.url,
     telephone: site.phone,
     email: site.email,
@@ -121,6 +135,58 @@ export function localBusinessJsonLd() {
       closes: "21:00",
     })),
     sameAs: [site.social.instagram, site.social.facebook],
+  };
+}
+
+/**
+ * The photographs on /our-shop, declared as real ImageObjects belonging to
+ * the shop.
+ *
+ * A bare <img> tells a crawler there is a picture. This tells it the picture
+ * is of this business, what is in it, and how big it is, which is the whole
+ * difference between an image that can be attributed to Max & Lizzy and one
+ * that cannot. It matters more here than it would elsewhere: the real
+ * photography lives on Instagram and Facebook, which both bar AI crawlers,
+ * so these files are the only authentic pictures of the shop that any of
+ * them is permitted to fetch.
+ *
+ * `caption` is the sentence printed under the photograph, not a second copy
+ * of the alt text. Alt describes the picture for somebody who cannot see it;
+ * the caption says where in the shop you are standing.
+ */
+export function shopGalleryJsonLd(
+  photos: { src: string; width: number; height: number; caption: string }[]
+) {
+  // An @graph, not a lone ImageGallery, because `about` has to resolve to
+  // something. A crawler reading this page in isolation would otherwise find
+  // a reference to a shop it has never been shown. Putting the ToyStore node
+  // in the same graph makes the page state the whole fact by itself: these
+  // photographs are of this business, at this address, in Yerevan.
+  const store = localBusinessJsonLd();
+  delete (store as { "@context"?: string })["@context"];
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      store,
+      {
+        "@type": "ImageGallery",
+        name: `${site.name} ${site.address.city}`,
+        url: absoluteUrl("/our-shop"),
+        about: { "@id": STORE_ID },
+        associatedMedia: photos.map((p) => ({
+          "@type": "ImageObject",
+          contentUrl: absoluteUrl(p.src),
+          url: absoluteUrl(p.src),
+          width: p.width,
+          height: p.height,
+          caption: p.caption,
+          copyrightNotice: site.legalName,
+          creditText: site.name,
+          acquireLicensePage: absoluteUrl("/contact"),
+        })),
+      },
+    ],
   };
 }
 

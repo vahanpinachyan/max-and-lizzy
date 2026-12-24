@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/data/site";
 import { buildMetadata, localBusinessJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -118,6 +119,15 @@ export default async function VisitUsPage() {
             </div>
           ))}
         </div>
+        {/* /visit-us is about getting here; /our-shop is about what it looks
+            like once you do. Four photos is the right number for a practical
+            page, so the rest of the shoot lives behind this link. */}
+        <Link
+          href="/our-shop"
+          className="mt-6 inline-block font-semibold text-terracotta-dark underline-offset-4 hover:underline"
+        >
+          {t.visitUsPage.morePhotosLink}
+        </Link>
       </section>
     </Container>
   );

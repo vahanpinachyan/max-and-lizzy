@@ -86,6 +86,7 @@ export async function Footer() {
             <ul className="mt-4 space-y-2 text-sm">
               <li><Link href="/about" className="text-cream/80 hover:text-terracotta">{t.footer.aboutUs}</Link></li>
               <li><Link href="/visit-us" className="text-cream/80 hover:text-terracotta">{t.footer.visitUs}</Link></li>
+              <li><Link href="/our-shop" className="text-cream/80 hover:text-terracotta">{t.footer.ourShop}</Link></li>
               <li><Link href="/blog" className="text-cream/80 hover:text-terracotta">{t.footer.blog}</Link></li>
               <li><Link href="/contact" className="text-cream/80 hover:text-terracotta">{t.footer.contact}</Link></li>
             </ul>

@@ -279,6 +279,7 @@ export const en = {
     policies: "Policies",
     aboutUs: "About Us",
     visitUs: "Visit Us",
+    ourShop: "Our Shop",
     blog: "Blog & Guides",
     contact: "Contact",
     shipping: "Shipping",
@@ -416,6 +417,72 @@ export const en = {
     interiorAlt: "The Max & Lizzy Toys sign inside the shop",
     shelfAlt: "Wooden toy display shelves inside the shop",
     counterAlt: "A parent and child browsing the toy shelves",
+    morePhotosLink: "See more photographs of the shop",
+  },
+
+  /* The /our-shop photo gallery. Captions are written to be read, not to be
+     stuffed: each one says where in the shop you are standing and what is on
+     the shelf, because the sentence next to a picture is worth more to a
+     search engine than the alt attribute, and worth more again to a person
+     deciding whether the trip is worth it. Alt text describes the picture for
+     somebody who cannot see it, which is a different job, so it is not a copy
+     of the caption. */
+  ourShopPage: {
+    title: "Our shop on Mashtots Avenue",
+    intro:
+      "Photographs of the shop as it actually is: the rooms, the shelves, and the corner where children try things before you buy them.",
+    shopfrontAlt: "The red awning and Armenian sign above the Max & Lizzy Toys entrance",
+    shopfrontCaption: "Number 50, Mesrop Mashtots Avenue, a few minutes from Yeritasardakan.",
+    galleryHeading: "Inside",
+    visitHeading: "Come and see it",
+    visitBody: "We are open every day, and every toy on these shelves is out of its box and can be picked up.",
+    visitCta: "Plan your visit",
+    photos: {
+      sign: {
+        alt: "The lit Max & Lizzy Toys sign on the dark wall behind the shop counter",
+        caption: "The counter, under the shop's name in lit wood.",
+      },
+      mascots: {
+        alt: "Two carved wooden figures of a boy and a girl standing on the counter",
+        caption: "Max and Lizzy, the two wooden figures the shop is named after.",
+      },
+      interior: {
+        alt: "The main room of the shop, with house-shaped shelves of wooden toys",
+        caption: "The main room, with the house-shaped shelves along the wall.",
+      },
+      playCorner: {
+        alt: "A corner of the shop laid out with artificial grass and a wooden swing",
+        caption: "The play corner, with a swing and a patch of grass.",
+      },
+      nattou: {
+        alt: "Nattou soft bunnies and comforters hanging in a row",
+        caption: "Nattou soft toys and comforters, for the first months.",
+      },
+      animalWall: {
+        alt: "Wall shelves cut in the shape of the continents, holding small wooden animals, with a red rocking plane to the left",
+        caption: "Wooden animals on wall shelves cut in the shape of the continents.",
+      },
+      goki: {
+        alt: "Goki activity toys on a table, including a wooden rocket and bead mazes",
+        caption: "Goki activity toys: a rocket, bead mazes and a learning clock.",
+      },
+      puzzles: {
+        alt: "Shelves of boxed wooden puzzles",
+        caption: "The puzzle shelves, starting with chunky first puzzles.",
+      },
+      vehicles: {
+        alt: "Wooden cars, trucks and diggers lined up on shelves",
+        caption: "Wooden cars, trucks and diggers on the open shelves.",
+      },
+      browsing: {
+        alt: "A parent and child looking at toys on the shop shelves",
+        caption: "A parent and child looking along the shelves.",
+      },
+      choosing: {
+        alt: "A young child reaching toward a rotating display of small toys",
+        caption: "A small visitor at the spinning display near the counter.",
+      },
+    },
   },
 
   /* The Christmas layer. Every string the season adds lives here, so turning
