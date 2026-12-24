@@ -3,6 +3,7 @@ import { site } from "@/data/site";
 import { getAllProductSlugs } from "@/data/products";
 import { categories } from "@/data/categories";
 import { blogPosts } from "@/data/blog-posts";
+import { SHOP_PHOTOS, SHOPFRONT_PHOTO } from "@/data/shop-photos";
 import { seasonForDate } from "@/lib/season";
 
 // Without this, sitemap.ts is a Route Handler that's cached indefinitely at
@@ -18,6 +19,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/shop`, changeFrequency: "daily", priority: 0.9 },
     { url: `${site.url}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/visit-us`, changeFrequency: "monthly", priority: 0.7 },
+    // The only page on the site whose subject is what the shop looks like, so
+    // it is the only one that lists its pictures. `images` makes Next emit the
+    // sitemap-image namespace, which is how Google learns these files exist
+    // without having to find them by crawling the markup. Worth the extra
+    // lines here because the shop's real photography is on Instagram and
+    // Facebook, where no AI crawler is allowed to read it.
+    {
+      url: `${site.url}/our-shop`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: [
+        `${site.url}${SHOPFRONT_PHOTO.src}`,
+        ...SHOP_PHOTOS.map((p) => `${site.url}${p.src}`),
+      ],
+    },
     { url: `${site.url}/blog`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${site.url}/contact`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${site.url}/cart`, changeFrequency: "yearly", priority: 0.2 },
