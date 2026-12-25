@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
-import { getAllProductSlugs } from "@/data/products";
+import { getProductSitemapImages } from "@/data/products";
 import { categories } from "@/data/categories";
 import { blogPosts } from "@/data/blog-posts";
 import { SHOP_PHOTOS, SHOPFRONT_PHOTO } from "@/data/shop-photos";
@@ -13,18 +13,17 @@ import { seasonForDate } from "@/lib/season";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const productSlugs = await getAllProductSlugs();
+  const products = await getProductSitemapImages();
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${site.url}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${site.url}/shop`, changeFrequency: "daily", priority: 0.9 },
     { url: `${site.url}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/visit-us`, changeFrequency: "monthly", priority: 0.7 },
-    // The only page on the site whose subject is what the shop looks like, so
-    // it is the only one that lists its pictures. `images` makes Next emit the
-    // sitemap-image namespace, which is how Google learns these files exist
-    // without having to find them by crawling the markup. Worth the extra
-    // lines here because the shop's real photography is on Instagram and
-    // Facebook, where no AI crawler is allowed to read it.
+    // The one page whose subject is what the shop itself looks like. `images`
+    // makes Next emit the sitemap-image namespace, which is how Google learns
+    // these files exist without having to find them by crawling the markup.
+    // Worth the extra lines because the shop's real photography lives on
+    // Instagram and Facebook, where no AI crawler is allowed to read it.
     {
       url: `${site.url}/our-shop`,
       changeFrequency: "monthly",
@@ -63,10 +62,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const productPages: MetadataRoute.Sitemap = productSlugs.map((slug) => ({
+  // Every product photograph, declared rather than left to be discovered.
+  //
+  // These pages were already listed here; their pictures were not, so the
+  // sitemap advertised 710 products and 12 images. Search engines and the AI
+  // crawlers behind them had no invitation to any product photo we own, which
+  // is a large part of why they illustrate this shop with other retailers'
+  // product shots. Most products carry one image; a handful carry several and
+  // all of them are listed.
+  const productPages: MetadataRoute.Sitemap = products.map(({ slug, images }) => ({
     url: `${site.url}/product/${slug}`,
     changeFrequency: "weekly",
     priority: 0.8,
+    // Omitted rather than sent empty for a product with no photograph, so the
+    // entry stays a plain <url> instead of an <image:image> with nothing in it.
+    ...(images.length > 0
+      ? { images: images.map((src) => `${site.url}${src}`) }
+      : {}),
   }));
 
   const blogPages: MetadataRoute.Sitemap = blogPosts.map((p) => ({
