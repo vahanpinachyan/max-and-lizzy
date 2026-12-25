@@ -165,6 +165,33 @@ export async function getAllProductSlugs(): Promise<string[]> {
   return rows.map((r) => r.slug);
 }
 
+/**
+ * Slug and image sources for every product, for the image sitemap.
+ *
+ * Two columns rather than getAllProducts(): that reads every column, three
+ * languages of description included, then runs a second query for ratings —
+ * and its own comment above explains why it cannot be cached at all.
+ *
+ * Left uncached for the same reason as getAllProductSlugs: the only caller is
+ * app/sitemap.ts, which already revalidates hourly, so this runs at most once
+ * an hour and a second cache layer underneath would buy nothing. That matters
+ * here — see lib/cache-tags.ts on why keeping the database asleep is what the
+ * caching is for.
+ *
+ * Ordered by slug so the sitemap is stable between regenerations rather than
+ * reshuffling whenever the database feels like returning rows differently.
+ */
+export async function getProductSitemapImages(): Promise<{ slug: string; images: string[] }[]> {
+  const rows = await prisma.product.findMany({
+    select: { slug: true, images: true },
+    orderBy: { slug: "asc" },
+  });
+  return rows.map((row) => ({
+    slug: row.slug,
+    images: (JSON.parse(row.images) as ProductImage[]).map((image) => image.src),
+  }));
+}
+
 export async function getProduct(slug: string, locale: Locale = "en"): Promise<Product | undefined> {
   const row = await cachedProductRow(slug);
   if (!row) return undefined;
