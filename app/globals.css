@@ -310,6 +310,31 @@ textarea:focus-visible,
   mask-image: linear-gradient(to bottom, #000 calc(100% - 130px), transparent 100%);
 }
 
+/* --- Seasonal opt-out ----------------------------------------------------
+   A page that is itself made of pictures renders
+   `<div data-seasonal-overlays="off" hidden />` and the two decorative
+   layers above leave it alone: the ornament pattern behind the content, and
+   the falling snow over it.
+
+   /our-shop is the case this exists for. Its whole argument is "this is what
+   the shop actually looks like", and it is the only page on the site whose
+   photographs sit on the page background with captions directly beneath them
+   rather than inside cards that paint over the pattern. Gingerbread men
+   showing through a caption, and white dots drifting across a photograph of
+   a shelf, both work against the one thing the page is for. Everywhere else
+   the decoration sits behind solid cards and is the point.
+
+   `:has()` keeps the knowledge here in CSS rather than hard-coding a route
+   into Snowfall. The marker sits inside #main-content; the snow canvas is a
+   sibling of it, hence the two different scopes. */
+:root[data-season="christmas"] #main-content:has([data-seasonal-overlays="off"])::before {
+  content: none;
+}
+
+body:has([data-seasonal-overlays="off"]) .christmas-snow {
+  display: none;
+}
+
 /* --- The Christmas lights scrollbar ------------------------------------
    components/christmas/LightsScrollbar.tsx. Which of the two strings shows
    is decided here rather than in JavaScript, so the markup the server sends
