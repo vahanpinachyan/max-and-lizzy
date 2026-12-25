@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import type { Product } from "@/types";
+import type { ProductListing } from "@/types";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { QuickViewModal } from "@/components/shop/QuickViewModal";
 
-export function BentoProductGrid({ big1, small }: { big1: Product; small: Product[] }) {
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+export function BentoProductGrid({ big1, small }: { big1: ProductListing; small: ProductListing[] }) {
+  const [quickViewProduct, setQuickViewProduct] = useState<ProductListing | null>(null);
 
   return (
     <>

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence } from "framer-motion";
-import type { Product, AgeRange, CategoryInfo } from "@/types";
+import type { ProductListing, AgeRange, CategoryInfo } from "@/types";
 import { ageRangeLabel, materialLabel } from "@/lib/format";
 import { productMaterialGroups } from "@/lib/materials";
 import { matchesShopQuery } from "@/lib/admin/product-search";
@@ -48,7 +48,10 @@ export function ShopCatalog({
   brands,
   initialSubcategory,
 }: {
-  products: Product[];
+  // ProductListing, not Product: /shop reads a catalogue cached without the
+  // description columns, and a full Product still satisfies this, so the home
+  // page and category pages can keep passing one. See types/index.ts.
+  products: ProductListing[];
   category?: CategoryInfo;
   materials: string[];
   brands: string[];
@@ -62,7 +65,7 @@ export function ShopCatalog({
   const [selectedPicks, setSelectedPicks] = useState<("max" | "lizzy")[]>([]);
   const [sort, setSort] = useState<SortKey>("featured");
   const [search, setSearch] = useState("");
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [quickViewProduct, setQuickViewProduct] = useState<ProductListing | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [page, setPage] = useState(1);
   const gridTopRef = useRef<HTMLDivElement>(null);

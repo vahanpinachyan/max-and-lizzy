@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
-import type { Product, ProductImage, AgeRange, Category } from "@/types";
+import type { Product, ProductImage, AgeRange, Category, ProductListing } from "@/types";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Product as DbProduct } from "@prisma/client";
 import { getRatingsMap } from "@/lib/reviews";
@@ -20,7 +20,17 @@ function pick(locale: Locale, en: string, hy: string | null, ru: string | null):
   return en;
 }
 
-function mapProduct(row: DbProduct, locale: Locale): Product {
+/**
+ * The columns a listing row carries: every product column except the heavy
+ * text ones /shop never renders. Derived from DbProduct rather than written
+ * out, so a new column is available here the moment Prisma knows about it.
+ */
+type DbListingRow = Omit<
+  DbProduct,
+  "description" | "descriptionHy" | "descriptionRu" | "safetyInfo"
+>;
+
+function mapListing(row: DbListingRow, locale: Locale): ProductListing {
   // A scheduled sale is applied here, on read, rather than being written into
   // priceAmd. This is the single place the rest of the app gets a price from —
   // product pages, cards, the cart, and checkout-validation.ts, which
@@ -44,14 +54,12 @@ function mapProduct(row: DbProduct, locale: Locale): Product {
     slug: row.slug,
     name: pick(locale, row.name, row.nameHy, row.nameRu),
     shortDescription: pick(locale, row.shortDescription, row.shortDescriptionHy, row.shortDescriptionRu),
-    description: pick(locale, row.description, row.descriptionHy, row.descriptionRu),
     priceAmd: effectivePrice,
     compareAtPriceAmd: effectiveCompareAt,
     category: row.category as Category,
     subcategory: row.subcategory,
     ageRange: row.ageRange as AgeRange,
     materials: JSON.parse(row.materials),
-    safetyInfo: JSON.parse(row.safetyInfo),
     brand: row.brand,
     images: JSON.parse(row.images) as ProductImage[],
     inStock: row.inStock,
@@ -75,9 +83,17 @@ function mapProduct(row: DbProduct, locale: Locale): Product {
   };
 }
 
+function mapProduct(row: DbProduct, locale: Locale): Product {
+  return {
+    ...mapListing(row, locale),
+    description: pick(locale, row.description, row.descriptionHy, row.descriptionRu),
+    safetyInfo: JSON.parse(row.safetyInfo),
+  };
+}
+
 // Merges rating/reviewCount (computed from the Review table) onto already-
 // mapped products with a single grouped query, instead of one query per card.
-async function attachRatings(products: Product[]): Promise<Product[]> {
+async function attachRatings<T extends { slug: string }>(products: T[]): Promise<T[]> {
   if (products.length === 0) return products;
   const ratings = await getRatingsMap(products.map((p) => p.slug));
   return products.map((p) => {
@@ -100,11 +116,12 @@ async function attachRatings(products: Product[]): Promise<Product[]> {
 // anything else added here that reads a Date must do the same, or convert it
 // inside the cached function.
 //
-// getAllProducts is deliberately NOT cached: the full catalogue serializes to
-// ~1.9MB, which is at the 2MB ceiling for a single data cache entry, so it
-// would silently fail to store and grow worse with every product added. It
-// backs one route (/shop); the per-slug and per-category entries below cover
-// the 700+ product pages that crawlers actually hammer.
+// There is deliberately no cached reader for the full catalogue with its
+// descriptions attached. That row set serialises to 1.97MB against the 2MB
+// ceiling for a single data cache entry, so caching it would fail silently and
+// go on failing as products are added. /shop, the only page that wanted it,
+// reads cachedListingRows below instead; the per-slug and per-category entries
+// cover the 700+ product pages that crawlers actually hammer.
 const cachedProductRow = unstable_cache(
   async (slug: string) => prisma.product.findUnique({ where: { slug } }),
   ["product-row"],
@@ -155,9 +172,33 @@ const cachedBrandRows = unstable_cache(
   { tags: [PRODUCTS_CACHE_TAG], revalidate: CACHE_SECONDS },
 );
 
-export async function getAllProducts(locale: Locale = "en"): Promise<Product[]> {
-  const rows = await prisma.product.findMany({ orderBy: { createdAt: "asc" } });
-  return attachRatings(rows.map((r) => mapProduct(r, locale)));
+/**
+ * Every product, minus the columns the shop listing never renders.
+ *
+ * This is the cached counterpart to getAllProducts, and the reason /shop no
+ * longer touches the database on every view. Prisma's `omit` is used rather
+ * than an explicit `select` so a column added later is included here without
+ * anyone remembering to add it — only the four heavy text columns are named,
+ * and they are the ones ProductListing drops.
+ *
+ * The size is the whole point: the full row set is 1.97MB against a 2MB
+ * ceiling for one data cache entry, so caching it would have failed silently
+ * and gone on failing as the catalogue grew. Without the descriptions it is
+ * 0.96MB.
+ */
+const cachedListingRows = unstable_cache(
+  async () =>
+    prisma.product.findMany({
+      omit: { description: true, descriptionHy: true, descriptionRu: true, safetyInfo: true },
+      orderBy: { createdAt: "asc" },
+    }),
+  ["product-listing-rows"],
+  { tags: [PRODUCTS_CACHE_TAG], revalidate: CACHE_SECONDS },
+);
+
+export async function getProductListings(locale: Locale = "en"): Promise<ProductListing[]> {
+  const rows = await cachedListingRows();
+  return attachRatings(rows.map((r) => mapListing(r, locale)));
 }
 
 export async function getAllProductSlugs(): Promise<string[]> {
@@ -168,9 +209,8 @@ export async function getAllProductSlugs(): Promise<string[]> {
 /**
  * Slug and image sources for every product, for the image sitemap.
  *
- * Two columns rather than getAllProducts(): that reads every column, three
- * languages of description included, then runs a second query for ratings —
- * and its own comment above explains why it cannot be cached at all.
+ * Two columns rather than getProductListings(): that still reads 42 columns
+ * and then runs a second query for ratings, none of which a sitemap needs.
  *
  * Left uncached for the same reason as getAllProductSlugs: the only caller is
  * app/sitemap.ts, which already revalidates hourly, so this runs at most once
