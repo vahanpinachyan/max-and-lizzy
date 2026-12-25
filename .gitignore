@@ -49,3 +49,6 @@ next-env.d.ts
 # local Claude Code tool config (dev-server launch config, permission
 # allowlist) — not part of the site, personal to this machine
 /.claude/
+
+# Generated product feeds — regenerate with scripts/generate-product-feed.ts
+/feeds/
