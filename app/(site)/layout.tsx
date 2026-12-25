@@ -42,6 +42,20 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+
+  // Proves to Google Search Console that we own maxandlizzy.com.
+  //
+  // The property was only created on 25 December 2026 — before that the site
+  // had never been registered with Search Console at all, so nothing had ever
+  // told Google the sitemap existed. Next renders this as
+  // <meta name="google-site-verification">.
+  //
+  // Google re-checks the tag periodically, so it has to stay. Removing it
+  // un-verifies the property and takes the sitemap, the coverage reports and
+  // the indexing data down with it.
+  verification: {
+    google: "XbBBNdfPODzoGKoqjZ_8usz2thYFOBKVrerRHJinS0k",
+  },
   keywords: [
     "wooden toys Yerevan",
     "educational toys Armenia",
