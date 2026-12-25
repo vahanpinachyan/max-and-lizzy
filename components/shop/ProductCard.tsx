@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { Product } from "@/types";
+import type { ProductListing } from "@/types";
 import { formatAmd, ageRangeLabel } from "@/lib/format";
 import { useCart } from "@/lib/cart-context";
 import { useWishlist } from "@/lib/use-wishlist";
@@ -18,8 +18,11 @@ export function ProductCard({
   onQuickView,
   size = "default",
 }: {
-  product: Product;
-  onQuickView?: (product: Product) => void;
+  // ProductListing rather than Product: these render only fields a cached shop
+  // listing carries, and a full Product is still assignable, so callers that
+  // have one (the home page, category pages, related products) are unaffected.
+  product: ProductListing;
+  onQuickView?: (product: ProductListing) => void;
   size?: "default" | "large";
 }) {
   const { addItem } = useCart();

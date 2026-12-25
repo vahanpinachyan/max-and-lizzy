@@ -1,6 +1,6 @@
 "use client";
 
-import type { CartItem, Product } from "@/types";
+import type { CartItem, ProductListing } from "@/types";
 import { site } from "@/data/site";
 
 // The Omnisend launcher script (components/marketing/OmnisendSnippet.tsx)
@@ -54,7 +54,7 @@ function toLineItem(item: { slug: string; name: string; priceAmd: number; image?
 // automation in Omnisend. Cancelled automatically once the "placed order"
 // event fires (lib/omnisend.ts, sent server-side once Idram or ArCa
 // confirms payment).
-export function trackAddedToCart(product: Product, quantity: number, cartItems: CartItem[], cartId: string) {
+export function trackAddedToCart(product: ProductListing, quantity: number, cartItems: CartItem[], cartId: string) {
   const omnisend = getOmnisend();
   if (!omnisend) return;
 

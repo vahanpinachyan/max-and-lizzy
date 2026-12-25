@@ -72,6 +72,24 @@ export interface Product {
   reviewCount?: number;
 }
 
+/**
+ * A product as the shop listing needs it: everything a card, a filter or the
+ * quick-view reads, and nothing else.
+ *
+ * This exists for cost, not tidiness. /shop is the one storefront page that
+ * reads the whole catalogue, and the full row set serialises to 1.97MB against
+ * the 2MB ceiling on a single Next data cache entry — so it could not be
+ * cached, and every visit went to the database. Dropping the three description
+ * columns and safetyInfo, none of which this page renders, takes it to 0.96MB
+ * and buys room for roughly another 700 products.
+ *
+ * Product is assignable to this, so the cards can still be handed a full
+ * product from the home page or a category. The narrowing runs the other way:
+ * reading a description off a listing is a compile error rather than a blank
+ * space on the page.
+ */
+export type ProductListing = Omit<Product, "description" | "safetyInfo">;
+
 export interface Testimonial {
   id: string;
   author: string;

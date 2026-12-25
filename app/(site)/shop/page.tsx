@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllProducts, getAllMaterials, getAllBrands } from "@/data/products";
+import { getProductListings, getAllMaterials, getAllBrands } from "@/data/products";
 import { buildMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { ShopCatalog } from "@/components/shop/ShopCatalog";
@@ -22,7 +22,7 @@ export const metadata: Metadata = buildMetadata({
 export default async function ShopPage() {
   const { dict: t, locale } = await getServerDictionary();
   const [products, materials, brands] = await Promise.all([
-    getAllProducts(locale),
+    getProductListings(locale),
     getAllMaterials(),
     getAllBrands(),
   ]);

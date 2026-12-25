@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import type { Product } from "@/types";
+import type { ProductListing } from "@/types";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { QuickViewModal } from "@/components/shop/QuickViewModal";
 
-export function FlatProductGrid({ products }: { products: Product[] }) {
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+export function FlatProductGrid({ products }: { products: ProductListing[] }) {
+  const [quickViewProduct, setQuickViewProduct] = useState<ProductListing | null>(null);
 
   return (
     <>

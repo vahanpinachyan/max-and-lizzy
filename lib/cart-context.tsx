@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { CartItem, Product } from "@/types";
+import type { CartItem, ProductListing } from "@/types";
 import type { Locale } from "@/lib/i18n/locales";
 import { useI18n } from "@/lib/i18n/context";
 import { interpolate } from "@/lib/i18n/interpolate";
@@ -29,7 +29,10 @@ interface AppliedPromo {
 interface CartContextValue {
   items: CartItem[];
   cartId: string;
-  addItem: (product: Product, quantity?: number) => void;
+  // ProductListing: a CartItem keeps only slug, name, price, image, quantity
+  // and sku, so the cart never needed the description columns. A full Product
+  // is still assignable, so product pages call this unchanged.
+  addItem: (product: ProductListing, quantity?: number) => void;
   removeItem: (slug: string) => void;
   updateQuantity: (slug: string, quantity: number) => void;
   clearCart: () => void;
@@ -114,7 +117,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     else window.localStorage.removeItem(PROMO_STORAGE_KEY);
   }, [promo, hydrated]);
 
-  const addItem = useCallback((product: Product, quantity = 1) => {
+  const addItem = useCallback((product: ProductListing, quantity = 1) => {
     setItems((prev) => {
       const existing = prev.find((i) => i.slug === product.slug);
       const next = existing

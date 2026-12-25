@@ -1,7 +1,7 @@
 "use client";
 
 import posthog from "posthog-js";
-import type { CartItem, Product } from "@/types";
+import type { CartItem, ProductListing } from "@/types";
 
 // Named funnel events for PostHog, alongside the existing Omnisend
 // marketing-automation tracking (lib/omnisend-client.ts) — same trigger
@@ -11,7 +11,7 @@ import type { CartItem, Product } from "@/types";
 // capture() before that (or with no NEXT_PUBLIC_POSTHOG_KEY set) is a safe
 // no-op, same as the Omnisend equivalents.
 
-export function trackAddToCart(product: Product, quantity: number, cartItems: CartItem[]) {
+export function trackAddToCart(product: ProductListing, quantity: number, cartItems: CartItem[]) {
   const cartValueAmd = cartItems.reduce((sum, i) => sum + i.priceAmd * i.quantity, 0);
   posthog.capture("add_to_cart", {
     product_slug: product.slug,

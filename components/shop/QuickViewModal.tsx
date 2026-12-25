@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import type { Product } from "@/types";
+import type { ProductListing } from "@/types";
 import { formatAmd, ageRangeLabel } from "@/lib/format";
 import { useCart } from "@/lib/cart-context";
 import { Button } from "@/components/ui/Button";
@@ -15,7 +15,10 @@ export function QuickViewModal({
   product,
   onClose,
 }: {
-  product: Product;
+  // ProductListing rather than Product: these render only fields a cached shop
+  // listing carries, and a full Product is still assignable, so callers that
+  // have one (the home page, category pages, related products) are unaffected.
+  product: ProductListing;
   onClose: () => void;
 }) {
   const { addItem } = useCart();

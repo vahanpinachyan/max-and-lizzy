@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/db";
+import { PRODUCTS_CACHE_TAG } from "@/lib/cache-tags";
 
 // Twice-daily stock sync from the shop's own SQL Server, pushed in (not
 // pulled) by a script running on that network — see README "Stock sync"
@@ -98,6 +99,24 @@ export async function POST(request: Request) {
   }
 
   if (result.updated.length > 0) {
+    // The product rows these pages read come from unstable_cache entries tagged
+    // PRODUCTS_CACHE_TAG, and revalidatePath does not touch those: per the Next
+    // docs the two are separate primitives, and only the specified path gets
+    // fresh data while every other page on the same tag keeps serving its cache.
+    // Without this line the new stock number sat behind CACHE_SECONDS no matter
+    // how many paths were revalidated — survivable while that was five minutes,
+    // not once it became an hour.
+    //
+    // revalidateTag rather than updateTag: updateTag can only be called from a
+    // Server Action, and this is a Route Handler.
+    //
+    // expire: 0 rather than the recommended profile "max". "max" is
+    // stale-while-revalidate — it would hand the next visitor the old stock
+    // number and refresh behind them, which is the one thing this endpoint
+    // exists to prevent. Expiring outright makes the next request pay for a
+    // fresh read instead, and since the sync runs twice a day that is two
+    // blocking queries daily against showing a sold-out toy as available.
+    revalidateTag(PRODUCTS_CACHE_TAG, { expire: 0 });
     revalidatePath("/shop");
     revalidatePath("/admin/products");
     for (const slug of slugsToRevalidate) revalidatePath(`/product/${slug}`);
